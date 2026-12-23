@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: 問題データとドリルのテスト
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 問題の形・科目Bのプログラムの実行・ドリルの検算
+        run: node tests/check.mjs 2000
+      - name: 端末の同期で記録が消えない・二重に数えない
+        run: node tests/sync.mjs
+
+  browser:
+    name: スマホ幅のブラウザーで動かす
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Playwright を入れる
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: 練習・1行ずつ動かす・模試・要点・引き継ぎ・オフライン起動まで通す
+        run: python tests/smoke.py
+      - name: 2台の端末で同期する
+        run: python tests/sync_browser.py

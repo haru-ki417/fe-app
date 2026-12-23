@@ -1,0 +1,47 @@
+/* 基本情報技術者 スマホ演習 ― デザイン（style.css の上に重ねる）
+   テーマ：「方眼紙と流れ図」
+   ・背景は、流れ図を書く方眼紙
+   ・ホームの上は、合格までの道すじの流れ図。科目A・科目Bの推定得点がひし形（判断の記号）に入り、
+     600点以上になると Yes の矢印がつながって、合格ラインの端子に届く */
+body{background-color:var(--paper);background-image:
+  linear-gradient(color-mix(in srgb,var(--c-b) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--c-b) 9%,transparent) 1px,transparent 1px);
+  background-size:20px 20px;background-attachment:fixed}
+.appbar{padding:6px 0 12px}
+.brand{width:32px;height:32px;border-radius:9px}
+.appbar h1{font-size:15.5px;letter-spacing:.03em}
+section.today,section.menu,section.fields,section.howto,.card,.hero{border:1px solid var(--line)}
+
+/* ---- 流れ図 ---- */
+.hero{padding:16px 14px 6px;background:var(--surface);border-radius:var(--r-panel);text-align:center}
+.flow{--fw:236px;display:flex;flex-direction:column;align-items:center}
+.term{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;min-width:var(--fw);min-height:42px;padding:4px 20px;border:1.8px solid var(--ink);border-radius:999px;background:var(--surface);font-size:14px;font-weight:600}
+.term span{font-weight:700}.term .num{font-size:19px;margin:0 2px;color:var(--spruce)}
+.term.end{border-color:var(--sub);border-style:dashed;color:var(--sub)}
+.term.end.on{border:2px solid var(--ok);background:var(--ok);color:var(--spruce-ink)}
+.arrow{position:relative;width:1.8px;height:24px;background:var(--line)}
+.arrow::after{content:"";position:absolute;left:50%;bottom:0;width:8px;height:8px;margin-left:-4px;border:solid var(--line);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.arrow span{position:absolute;left:12px;top:0;font:700 12px/20px var(--mono);color:var(--sub)}
+.arrow.on{background:var(--ok)}.arrow.on::after{border-color:var(--ok)}.arrow.on span{color:var(--ok)}
+.term+.arrow.on{background:var(--ink)}.term+.arrow.on::after{border-color:var(--ink)}
+.dec{position:relative;width:var(--fw);height:128px;color:var(--c-a)}
+.dec~.dec{color:var(--c-b)}
+.dec svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dec path{fill:color-mix(in srgb,currentColor 9%,var(--surface));stroke:currentColor;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.dec.none path{stroke-dasharray:5 4}
+.dec-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.dec-n{font-size:13px;font-weight:700}.dec-v{font-size:34px;font-weight:700;line-height:1.1;color:var(--ink)}.dec-q{font-size:11.5px;color:var(--sub)}
+.dec-no{position:absolute;left:calc(100% - 8px);top:50%;width:max-content;max-width:86px;padding-left:12px;font-size:11.5px;line-height:1.4;text-align:left;color:var(--sub);transform:translateY(-22px)}
+.dec-no b{display:block;font-family:var(--mono);font-size:12px;color:var(--ng)}.dec.none .dec-no b{color:var(--sub)}
+.dec-no .num{font-weight:700;font-size:13px;color:var(--ink)}
+.flow{margin-right:0}
+.hero .status{text-align:center;margin:12px 0;font-size:14px}
+.hero .stats{border-bottom:none;margin:0}
+
+/* ---- 科目の欄 ---- */
+section.fields{--sc:var(--c-a);border-top:4px solid var(--sc)}#sec-b{--sc:var(--c-b)}
+.sec-h h2 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--sub)}
+#sec-b .big.sec,#sec-b .fbtn{color:var(--c-b);background:color-mix(in srgb,var(--c-b) 12%,var(--surface))}
+.facc .num{font-size:25px!important}.stats dd.num{font-size:22px!important}.score{font-size:46px}.mtime{font-size:23px}
+.li-n{font-size:16px}
+@media (max-width:359px){.flow{--fw:200px}}
+@media (max-width:719px){.flow{transform:translateX(-14px)}}
